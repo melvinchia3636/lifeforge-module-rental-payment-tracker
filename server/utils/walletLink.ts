@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm'
+import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 
 import type { BuiltModuleSchema } from '@lifeforge/drizzle'
-import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 
 import type { RentalPaymentTrackerSchema } from '../forge'
 
@@ -158,7 +158,7 @@ export async function createWalletTransaction(
     db,
     sql`
       INSERT INTO wallet__transactions (type, amount, date, receipt)
-      VALUES ('income_expenses', ${amount}, ${date}, '')
+      VALUES ('income_expenses', ${amount}, ${date.toDateString()}, '')
       RETURNING id
     `
   )
