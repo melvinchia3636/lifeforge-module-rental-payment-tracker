@@ -60,7 +60,7 @@ function DetailsSection({
 
   const walletEntryQuery = useQuery(
     forgeAPI
-      .untyped('/wallet/transactions/getById')
+      .untyped('/modules/wallet/transactions/getById')
       .input({ id: entry.wallet_entry_id })
       .queryOptions({
         enabled:

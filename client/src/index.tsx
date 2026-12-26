@@ -75,7 +75,7 @@ function RentalPaymentTracker() {
       queryFn: async () => {
         const result = await fetchAPI(
           import.meta.env.VITE_API_HOST,
-          `/modules/444fbd5671dabea6430b9bf6cb879fe1a4f79c0107bf639d662eb6d9a3cdd7d1/transactions/getById?id=${walletId}`
+          `/modules/wallet/transactions/getById?id=${walletId}`
         )
 
         return { entryId, amount: (result as { amount: number }).amount }

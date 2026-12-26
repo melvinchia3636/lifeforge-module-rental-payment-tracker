@@ -41,7 +41,7 @@ function LinkWalletTransactionModal({
     }[]
   >(
     forgeAPI
-      .untyped('/wallet/transactions/list')
+      .untyped('/modules/wallet/transactions/list')
       .input({
         q: searchQuery,
         type: 'expenses'
