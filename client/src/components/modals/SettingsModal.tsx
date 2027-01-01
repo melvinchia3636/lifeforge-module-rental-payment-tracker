@@ -35,7 +35,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
   const walletAvailabilityQuery = useQuery(
     forgeAPI
       .checkModuleAvailability({
-        moduleId: 'lifeforge--wallet'
+        id: 'lifeforge--wallet'
       })
       .queryOptions()
   )

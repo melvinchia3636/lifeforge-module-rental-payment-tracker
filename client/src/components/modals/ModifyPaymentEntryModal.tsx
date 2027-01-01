@@ -98,12 +98,12 @@ export default function ModifyPaymentEntryModal({
       ...initialData,
       bank_statement: getFormFileFieldInitialData(
         forgeAPI,
-        initialData,
+        initialData as Record<string, unknown> | undefined,
         initialData?.bank_statement
       ),
       meter_reading_image: getFormFileFieldInitialData(
         forgeAPI,
-        initialData,
+        initialData as Record<string, unknown> | undefined,
         initialData?.meter_reading_image
       )
     },
@@ -203,10 +203,11 @@ export default function ModifyPaymentEntryModal({
         name="current_meter_reading"
       />
       <Flex
-        align="center"
+        align={{ base: 'stretch', sm: 'center' }}
         bg={surface.light}
-        gap="xs"
-        justify="between"
+        direction={{ base: 'column', sm: 'row' }}
+        gap={{ base: 'sm', sm: 'xs' }}
+        justify={{ base: 'start', sm: 'between' }}
         p="md"
         r="md"
       >
@@ -217,11 +218,18 @@ export default function ModifyPaymentEntryModal({
           </Text>
         </Flex>
         <Flex direction="column" justify="end">
-          <Text color="muted" whiteSpace="nowrap">
+          <Text
+            color="muted"
+            whiteSpace={{ base: 'normal', sm: 'nowrap' }}
+          >
             ({electricityUsed} kWh × RM {(electricityRate ?? 0).toFixed(2)}) =
             RM {electricityBill.toFixed(2)} +
           </Text>
-          <Text align="right" color="muted" whiteSpace="nowrap">
+          <Text
+            align={{ base: 'left', sm: 'right' }}
+            color="muted"
+            whiteSpace={{ base: 'normal', sm: 'nowrap' }}
+          >
             RM {(rentalFee ?? 0).toFixed(2)} + RM{' '}
             {(utilityBill ?? 0).toFixed(2)}
           </Text>

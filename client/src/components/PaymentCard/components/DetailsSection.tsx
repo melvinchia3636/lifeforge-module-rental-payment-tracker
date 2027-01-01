@@ -53,7 +53,7 @@ function DetailsSection({
   const walletAvailabilityQuery = useQuery(
     forgeAPI
       .checkModuleAvailability({
-        moduleId: 'wallet'
+        id: 'lifeforge--wallet'
       })
       .queryOptions()
   )

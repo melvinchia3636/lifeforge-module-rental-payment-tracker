@@ -124,13 +124,18 @@ function LinkWalletTransactionModal({
                   <AutoSizer>
                     {({ width, height }) => (
                       <Scrollbar
-                        mt="lg"
                         style={{
                           width,
                           height
                         }}
                       >
-                        <Flex as="ul" direction="column" gap="sm" height="100%">
+                        <Flex
+                          as="ul"
+                          direction="column"
+                          gap="sm"
+                          height="100%"
+                          mt="lg"
+                        >
                           {transactions.map(transaction => (
                             <li
                               key={transaction.id}

@@ -171,9 +171,9 @@ function RentalPaymentTracker() {
                   <Amount
                     amount={
                       calculations.size > 0
-                        ? Array.from(calculations.values())[
+                        ? (Array.from(calculations.values())[
                             calculations.size - 1
-                          ].currentPrepayment
+                          ]?.currentPrepayment ?? 0)
                         : 0
                     }
                     display={{ base: 'none', sm: 'flex' }}
@@ -186,8 +186,8 @@ function RentalPaymentTracker() {
                 <Amount
                   amount={
                     calculations.size > 0
-                      ? Array.from(calculations.values())[calculations.size - 1]
-                          .currentPrepayment
+                      ? (Array.from(calculations.values())[calculations.size - 1]
+                          ?.currentPrepayment ?? 0)
                       : 0
                   }
                   display={{ base: 'flex', sm: 'none' }}
